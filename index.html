@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Bites - Smart Campus Canteen</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pastelPink: {
+                            50: '#FFF5F6',
+                            100: '#FFF0F2',
+                            200: '#FFD6E0',
+                            300: '#FFAEC1',
+                            400: '#FF8DA1'
+                        },
+                        pastelBlue: {
+                            50: '#F0F7FA',
+                            100: '#E8F1F5',
+                            200: '#C6DEF1',
+                            300: '#94C7EC',
+                            400: '#63AFE7'
+                        },
+                        pastelYellow: {
+                            50: '#FFFDF0',
+                            100: '#FEFCE8',
+                            200: '#FAEDCB',
+                            300: '#F5DFA3',
+                            400: '#EFD07C'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Animated flowing dash effect for walking paths */
+        @keyframes routeFlow {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+        .route-path-flow {
+            stroke-dasharray: 6, 4;
+            animation: routeFlow 1s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-[#FAEDCB]/30 flex justify-center items-center min-h-screen p-4 selection:bg-pastelPink-200">
+
+    <!-- Mockup Smartphone Container -->
+    <div class="w-[390px] h-[844px] bg-white rounded-[45px] shadow-2xl overflow-hidden relative border-[10px] border-slate-800 flex flex-col justify-between">
+        
+        <!-- Custom Dynamic Toast Notification Banner (Inside Phone) -->
+        <div id="inapp-toast" class="absolute top-16 left-4 right-4 z-50 bg-slate-900 text-white text-xs font-semibold py-3 px-4 rounded-xl shadow-lg flex items-center space-x-2.5 transform -translate-y-28 opacity-0 transition-all duration-300 pointer-events-none">
+            <span id="toast-icon-wrapper" class="w-5 h-5 rounded-full flex items-center justify-center bg-emerald-500 text-white text-[10px]">
+                <i class="fa-solid fa-check" id="toast-icon"></i>
+            </span>
+            <span id="toast-message" class="flex-1 text-slate-100">Toast message details</span>
+        </div>
+
+        <!-- ================= SLIDE 1: WELCOME SCREEN ================= -->
+        <div id="slide-1" class="flex flex-col justify-between h-full w-full absolute inset-0 bg-white transition-all duration-300 z-10">
+            <!-- Header (Soft Blue) -->
+            <div class="bg-[#C6DEF1] text-slate-700 pt-14 pb-8 px-6 text-center rounded-b-[35px] shadow-xs relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-pastelPink-200/40 rounded-full blur-xl"></div>
+                <p class="text-xs opacity-80 font-bold tracking-widest uppercase">Daily Bites</p>
+                <h1 class="text-2xl font-extrabold mt-1 tracking-tight">Welcome Back! ✨</h1>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-1 flex flex-col justify-center items-center px-8 text-center -mt-8">
+                <div class="w-36 h-36 bg-[#FFD6E0] rounded-full flex items-center justify-center shadow-inner mb-6 relative border-2 border-white">
+                    <div class="text-[#db8396] flex flex-col items-center">
+                        <i class="fa-solid fa-cookie-bite text-6xl drop-shadow-xs animate-bounce"></i>
+                    </div>
+                    <i class="fa-solid fa-star text-[#FAEDCB] absolute top-4 right-4 text-2xl drop-shadow-xs"></i>
+                </div>
+
+                <h2 class="text-4xl font-black text-slate-800 tracking-tight">
+                    Daily <span class="text-[#db8396]">Bites</span>
+                </h2>
+                
+                <div class="mt-3">
+                    <p class="text-sm font-medium text-slate-500">Smart Campus Dining • Wait-Free</p>
+                    <p class="text-xs font-bold text-slate-600 mt-2 bg-[#FAEDCB] px-3 py-1 rounded-full inline-block">🍔 Easy, Fast & Fresh</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons at the Bottom -->
+            <div class="px-6 mb-24 space-y-3">
+                <button onclick="pindahSlide(3)" class="w-full bg-[#C6DEF1] hover:bg-[#b5d2eb] text-slate-700 font-bold py-4 rounded-2xl shadow-sm transition-all transform active:scale-95 flex items-center justify-center space-x-2 text-base cursor-pointer">
+                    <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                    <span>Browse Canteen Menu</span>
+                </button>
+                <button onclick="pindahSlide(8)" class="w-full bg-[#FAEDCB] hover:bg-[#ebd9ab] text-slate-700 font-bold py-4 rounded-2xl shadow-sm transition-all transform active:scale-95 flex items-center justify-center space-x-2 text-base cursor-pointer">
+                    <i class="fa-solid fa-route text-sm"></i>
+                    <span>Plan Pick-up Trip</span>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ================= SLIDE 2: REGISTER ACCOUNT ================= -->
+        <div id="slide-2" class="flex flex-col justify-between h-full w-full absolute inset-0 bg-white transition-all duration-300 z-0 opacity-0 pointer-events-none">
+            <!-- Header (Soft Pink) -->
+            <div class="bg-[#FFD6E0] text-slate-700 pt-14 pb-6 px-6 rounded-b-[35px] shadow-xs relative">
+                <button onclick="pindahSlide(1)" class="absolute left-6 top-14 text-slate-700 hover:text-slate-900 bg-white/50 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-arrow-left text-sm"></i>
+                </button>
+                <div class="text-center">
+                    <p class="text-xs opacity-80 font-bold tracking-widest uppercase">Start Your Journey</p>
+                    <h1 class="text-2xl font-extrabold mt-1 tracking-tight">Create Account 📝</h1>
+                </div>
+            </div>
+
+            <!-- Registration Form Fields -->
+            <div class="flex-1 overflow-y-auto px-6 py-4 space-y-3.5 no-scrollbar pb-28">
+                <p class="text-xs text-slate-500 text-center px-4 mb-1">Fill in your university credentials to skip food lines instantly.</p>
+                
+                <div class="space-y-1">
+                    <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider ml-1">Full Name</label>
+                    <div class="relative flex items-center">
+                        <i class="fa-solid fa-user absolute left-4 text-slate-400 text-xs"></i>
+                        <input id="reg-name" type="text" placeholder="e.g. Amanda Jones" class="w-full bg-slate-50 border border-slate-200 focus:border-[#C6DEF1] focus:bg-white rounded-xl py-2.5 pl-10 pr-4 text-xs outline-none transition-all">
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider ml-1">Student ID (NIM)</label>
+                    <div class="relative flex items-center">
+                        <i class="fa-solid fa-id-card absolute left-4 text-slate-400 text-xs"></i>
+                        <input id="reg-nim" type="text" placeholder="e.g. 10123049" class="w-full bg-slate-50 border border-slate-200 focus:border-[#C6DEF1] focus:bg-white rounded-xl py-2.5 pl-10 pr-4 text-xs outline-none transition-all">
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider ml-1">Campus Email</label>
+                    <div class="relative flex items-center">
+                        <i class="fa-solid fa-envelope absolute left-4 text-slate-400 text-xs"></i>
+                        <input type="email" placeholder="username@student.univ.edu" class="w-full bg-slate-50 border border-slate-200 focus:border-[#C6DEF1] focus:bg-white rounded-xl py-2.5 pl-10 pr-4 text-xs outline-none transition-all">
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-[11px] font-bold text-slate-600 uppercase tracking-wider ml-1">Password</label>
+                    <div class="relative flex items-center">
+                        <i class="fa-solid fa-lock absolute left-4 text-slate-400 text-xs"></i>
+                        <input type="password" placeholder="Create a secure password" class="w-full bg-slate-50 border border-slate-200 focus:border-[#C6DEF1] focus:bg-white rounded-xl py-2.5 pl-10 pr-4 text-xs outline-none transition-all">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Sticky Action Buttons -->
+            <div class="absolute bottom-[72px] left-0 right-0 p-4 px-6 bg-white border-t border-slate-100 z-20">
+                <button onclick="handleRegister()" class="w-full bg-[#FAEDCB] hover:bg-[#f1e1b8] text-slate-700 font-bold py-3.5 rounded-2xl shadow-sm transition-all transform active:scale-95 flex items-center justify-center space-x-2 text-base cursor-pointer">
+                    <span>Register Now</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ================= SLIDE 3: BROWSE CANTEEN & SEARCH HISTORY ================= -->
+        <div id="slide-3" class="flex flex-col justify-between h-full w-full absolute inset-0 bg-white transition-all duration-300 z-0 opacity-0 pointer-events-none">
+            <!-- Header Section -->
+            <div class="bg-[#FAEDCB] text-slate-700 pt-14 pb-5 px-6 rounded-b-[35px] shadow-xs">
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <p class="text-xs opacity-70">Hungry on campus?</p>
+                        <h1 class="text-xl font-black tracking-tight">Select Cuisine 🍽️</h1>
+                    </div>
+                    <!-- Smart radar badge indicator -->
+                    <button onclick="pindahSlide(10)" class="bg-red-100 hover:bg-red-200 text-red-600 text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center space-x-1 cursor-pointer">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                        <span>Canteen Live Radar</span>
+                    </button>
+                </div>
+                <!-- Search Input with Key Events for History -->
+                <div class="relative flex items-center">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 text-slate-400 text-xs"></i>
+                    <input id="search-input" onkeydown="handleSearchKeyPress(event)" oninput="filterMenuItems()" type="text" placeholder="Search chicken, ramen, matcha..." class="w-full bg-white/80 rounded-xl py-2.5 pl-10 pr-12 text-xs outline-none focus:bg-white border border-slate-100 transition-all">
+                    <button onclick="triggerSearchAction()" class="absolute right-3 text-slate-500 hover:text-slate-800 text-xs font-bold">Find</button>
+                </div>
+            </div>
+
+            <!-- Scrollable Content Area -->
+            <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5 no-scrollbar pb-36">
+                
+                <!-- Search History / Recent Searches -->
+                <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider ml-1"><i class="fa-solid fa-clock-rotate-left mr-1"></i> Recent Searches</h3>
+                        <button onclick="clearSearchHistory()" class="text-[9px] font-extrabold text-[#db8396] hover:underline">Clear All</button>
+                    </div>
+                    <div id="search-history-container" class="flex flex-wrap gap-1.5">
+                        <!-- History pills appended dynamically -->
+                    </div>
+                </div>
+
+                <!-- Category Filters -->
+                <div>
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5 ml-1">Main Categories</h3>
+                    <div class="flex space-x-3 overflow-x-auto no-scrollbar py-1">
+                        <button onclick="filterCategory('All')" id="cat-all" class="bg-[#C6DEF1] text-slate-700 text-xs font-bold px-4 py-2 rounded-full shadow-xs shrink-0 cursor-pointer">All Menu</button>
+                        <button onclick="filterCategory('Meals')" id="cat-meals" class="bg-slate-100 hover:bg-[#FFD6E0]/30 text-slate-700 text-xs font-bold px-4 py-2 rounded-full shrink-0 cursor-pointer">🍚 Meals</button>
+                        <button onclick="filterCategory('Drinks')" id="cat-drinks" class="bg-slate-100 hover:bg-[#FAEDCB]/30 text-slate-700 text-xs font-bold px-4 py-2 rounded-full shrink-0 cursor-pointer">🥤 Drinks</button>
+                    </div>
+                </div>
+
+                <!-- Recommend Food Grid -->
+                <div>
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 ml-1">Top Rated Recommendations</h3>
+
+                    <div id="menu-items-grid" class="grid grid-cols-2 gap-3.5 mb-12">
+                        <!-- Card 1: Ayam Geprek (Meals) -->
+                        <div onclick="bukaDetail('geprek')" class="menu-card bg-white border-2 border-slate-100 hover:border-[#FFD6E0] rounded-2xl p-2.5 shadow-xs flex flex-col justify-between cursor-pointer transition-all transform active:scale-98" data-category="Meals" data-title="Crispy Spicy Chicken">
+                            <div class="w-full h-28 rounded-xl overflow-hidden relative mb-2">
+                                <img src="https://images.immediate.co.uk/production/volatile/sites/30/2020/08/korean-fried-chi" alt="Crispy Spicy Chicken" class="w-full h-full object-cover">
+                                <span class="absolute top-2 right-2 bg-white/90 text-[9px] font-bold text-amber-600 px-1.5 py-0.5 rounded-md shadow-xs">⭐ 4.8</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800 line-clamp-1">Crispy Spicy Chicken</h4>
+                                <p class="text-[10px] text-slate-400">Happy Chicken Kitchen</p>
+                            </div>
+                            <div class="flex justify-between items-center mt-2.5">
+                                <span class="text-xs font-extrabold text-slate-700">Rp 15,000</span>
+                                <div class="w-6 h-6 bg-[#C6DEF1] text-slate-700 rounded-lg flex items-center justify-center"><i class="fa-solid fa-plus text-xs"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Es Kopi Aren (Drinks) -->
+                        <div onclick="bukaDetail('kopi')" class="menu-card bg-white border-2 border-slate-100 hover:border-[#FFD6E0] rounded-2xl p-2.5 shadow-xs flex flex-col justify-between cursor-pointer transition-all transform active:scale-98" data-category="Drinks" data-title="Iced Palm Sugar Latte">
+                            <div class="w-full h-28 rounded-xl overflow-hidden relative mb-2">
+                                <img src="https://images.immediate.co.uk/production/volatile/sites/30/2020/08/iced-latte-c1b7428.jpg?quality=90&resize=440,400" alt="Es Kopi" class="w-full h-full object-cover">
+                                <span class="absolute top-2 right-2 bg-white/90 text-[9px] font-bold text-amber-600 px-1.5 py-0.5 rounded-md shadow-xs">⭐ 4.9</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800 line-clamp-1">Iced Palm Sugar Latte</h4>
+                                <p class="text-[10px] text-slate-400">Brewed Awakening Co.</p>
+                            </div>
+                            <div class="flex justify-between items-center mt-2.5">
+                                <span class="text-xs font-extrabold text-slate-700">Rp 12,000</span>
+                                <div class="w-6 h-6 bg-[#C6DEF1] text-slate-700 rounded-lg flex items-center justify-center"><i class="fa-solid fa-plus text-xs"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Spicy Beef Ramen (Meals) -->
+                        <div onclick="bukaDetail('ramen')" class="menu-card bg-white border-2 border-slate-100 hover:border-[#FFD6E0] rounded-2xl p-2.5 shadow-xs flex flex-col justify-between cursor-pointer transition-all transform active:scale-98" data-category="Meals" data-title="Spicy Beef Ramen">
+                            <div class="w-full h-28 rounded-xl overflow-hidden relative mb-2">
+                                <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&q=80&w=440" alt="Spicy Beef Ramen" class="w-full h-full object-cover">
+                                <span class="absolute top-2 right-2 bg-white/90 text-[9px] font-bold text-amber-600 px-1.5 py-0.5 rounded-md shadow-xs">⭐ 4.9</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800 line-clamp-1">Spicy Beef Ramen</h4>
+                                <p class="text-[10px] text-slate-400">Tokyo Express</p>
+                            </div>
+                            <div class="flex justify-between items-center mt-2.5">
+                                <span class="text-xs font-extrabold text-slate-700">Rp 22,000</span>
+                                <div class="w-6 h-6 bg-[#C6DEF1] text-slate-700 rounded-lg flex items-center justify-center"><i class="fa-solid fa-plus text-xs"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Signature Matcha Latte (Drinks) -->
+                        <div onclick="bukaDetail('matcha')" class="menu-card bg-white border-2 border-slate-100 hover:border-[#FFD6E0] rounded-2xl p-2.5 shadow-xs flex flex-col justify-between cursor-pointer transition-all transform active:scale-98" data-category="Drinks" data-title="Signature Matcha Latte">
+                            <div class="w-full h-28 rounded-xl overflow-hidden relative mb-2">
+                                <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=440" alt="Signature Matcha Latte" class="w-full h-full object-cover">
+                                <span class="absolute top-2 right-2 bg-white/90 text-[9px] font-bold text-amber-600 px-1.5 py-0.5 rounded-md shadow-xs">⭐ 4.8</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800 line-clamp-1">Signature Matcha Latte</h4>
+                                <p class="text-[10px] text-slate-400">Brewed Awakening Co.</p>
+                            </div>
+                            <div class="flex justify-between items-center mt-2.5">
+                                <span class="text-xs font-extrabold text-slate-700">Rp 14,000</span>
+                                <div class="w-6 h-6 bg-[#C6DEF1] text-slate-700 rounded-lg flex items-center justify-center"><i class="fa-solid fa-plus text-xs"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Card 5: Crazy Fried Rice (Meals) -->
+                        <div onclick="bukaDetail('nasigoreng')" class="menu-card bg-white border-2 border-slate-100 hover:border-[#FFD6E0] rounded-2xl p-2.5 shadow-xs flex flex-col justify-between cursor-pointer transition-all transform active:scale-98" data-category="Meals" data-title="Crazy Fried Rice">
+                            <div class="w-full h-28 rounded-xl overflow-hidden relative mb-2">
+                                <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&q=80&w=440" alt="Crazy Fried Rice" class="w-full h-full object-cover">
+                                <span class="absolute top-2 right-2 bg-white/90 text-[9px] font-bold text-amber-600 px-1.5 py-0.5 rounded-md shadow-xs">⭐ 4.7</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800 line-clamp-1">Crazy Fried Rice</h4>
+                                <p class="text-[10px] text-slate-400">Stall 7 - Wajan Lekker</p>
+                            </div>
+                            <div class="flex justify-between items-center mt-2.5">
+                                <span class="text-xs font-extrabold text-slate-700">Rp 16,000</span>
+                                <div class="w-6 h-6 bg-[#C6DEF1] text-slate-700 rounded-lg flex items-center justify-center"><i class="fa-solid fa-plus text-xs"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Card 6: Mango Boba Smoothie (Drinks) -->
+                        <div onclick="bukaDetail('boba')" class="menu-card bg-white border-2 border-slate-100 hover:border-[#FFD6E0] rounded-2xl p-2.5 shadow-xs flex flex-col justify-between cursor-pointer transition-all transform active:scale-98" data-category="Drinks" data-title="Mango Boba Smoothie">
+                            <div class="w-full h-28 rounded-xl overflow-hidden relative mb-2">
+                                <img src="https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&q=80&w=440" alt="Mango Boba Smoothie" class="w-full h-full object-cover">
+                                <span class="absolute top-2 right-2 bg-white/90 text-[9px] font-bold text-amber-600 px-1.5 py-0.5 rounded-md shadow-xs">⭐ 4.7</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800 line-clamp-1">Mango Boba Smoothie</h4>
+                                <p class="text-[10px] text-slate-400">Stall 5 - Bubble Land</p>
+                            </div>
+                            <div class="flex justify-between items-center mt-2.5">
+                                <span class="text-xs font-extrabold text-slate-700">Rp 15,000</span>
+                                <div class="w-6 h-6 bg-[#C6DEF1] text-slate-700 rounded-lg flex items-center justify-center"><i class="fa-solid fa-plus text-xs"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Card 7: Roti Bakar (Meals) -->
+                        <div onclick="bukaDetail('roti')" class="menu-card bg-white border-2 border-slate-100 hover:border-[#FFD6E0] rounded-2xl p-2.5 shadow-xs flex flex-col justify-between cursor-pointer transition-all transform active:scale-98" data-category="Meals" data-title="Honey Butter Toast">
+                            <div class="w-full h-28 rounded-xl overflow-hidden relative mb-2">
+                                <img src="https://images.immediate.co.uk/production/volatile/sites/30/2020/08/french-toast-73238da.jpg?quality=90&resize=440,400" alt="Honey Butter Toast" class="w-full h-full object-cover">
+                                <span class="absolute top-2 right-2 bg-white/90 text-[9px] font-bold text-amber-600 px-1.5 py-0.5 rounded-md shadow-xs">⭐ 4.6</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800 line-clamp-1">Honey Butter Toast</h4>
+                                <p class="text-[10px] text-slate-400">Cozy Snack Corner</p>
+                            </div>
+                            <div class="flex justify-between items-center mt-2.5">
+                                <span class="text-xs font-extrabold text-slate-700">Rp 10,000</span>
+                                <div class="w-6 h-6 bg-[#C6DEF1] text-slate-700 rounded-lg flex items-center justify-center"><i class="fa-solid fa-plus text-xs"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Card 8: Dimsum (Meals) -->
+                        <div onclick="bukaDetail('dimsum')" class="menu-card bg-white border-2 border-slate-100 hover:border-[#FFD6E0] rounded-2xl p-2.5 shadow-xs flex flex-col justify-between cursor-pointer transition-all transform active:scale-98" data-category="Meals" data-title="Steamed Chicken Dim Sum">
+                            <div class="w-full h-28 rounded-xl overflow-hidden relative mb-2">
+                                <img src="https://images.immediate.co.uk/production/volatile/sites/30/2020/08/ggyoza-c2c62c9.jpg?quality=90&resize=440,400" alt="Steamed Chicken Dim Sum" class="w-full h-full object-cover">
+                                <span class="absolute top-2 right-2 bg-white/90 text-[9px] font-bold text-amber-600 px-1.5 py-0.5 rounded-md shadow-xs">⭐ 4.7</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800 line-clamp-1">Steamed Chicken Dim Sum</h4>
+                                <p class="text-[10px] text-slate-400">Fresh Dim Sum Bistro</p>
+                            </div>
+                            <div class="flex justify-between items-center mt-2.5">
+                                <span class="text-xs font-extrabold text-slate-700">Rp 14,000</span>
+                                <div class="w-6 h-6 bg-[#C6DEF1] text-slate-700 rounded-lg flex items-center justify-center"><i class="fa-solid fa-plus text-xs"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= SLIDE 4: DYNAMIC MENU DETAIL ================= -->
+        <div id="slide-4" class="flex flex-col justify-between h-full w-full absolute inset-0 bg-white transition-all duration-300 z-0 opacity-0 pointer-events-none">
+            
+            <!-- Cover Image Real Photo -->
+            <div class="w-full h-60 relative bg-slate-100">
+                <img id="detail-img" src="" alt="Detail Menu" class="w-full h-full object-cover">
+                
+                <!-- Back Button -->
+                <button onclick="pindahSlide(3)" class="absolute left-6 top-14 w-9 h-9 bg-white/90 rounded-full flex items-center justify-center text-slate-700 shadow-md hover:bg-white cursor-pointer">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                
+                <!-- Review Button -->
+                <button onclick="pindahSlide(5)" class="absolute right-6 top-14 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs py-2 px-3.5 rounded-full shadow-md transition-all active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-star mr-1"></i> Reviews
+                </button>
+            </div>
+
+            <!-- Detail Menu Content -->
+            <div class="flex-1 bg-white rounded-t-[35px] -mt-8 relative z-10 px-6 pt-6 overflow-y-auto no-scrollbar space-y-5 pb-44">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span id="detail-rating" class="text-[10px] font-bold text-amber-600 bg-[#FAEDCB] px-2.5 py-1 rounded-full">⭐ 4.8 (120+ Reviews)</span>
+                        <h2 id="detail-title" class="text-2xl font-black text-slate-800 mt-2 tracking-tight">Menu Title</h2>
+                        <p id="detail-tenant" class="text-xs text-slate-400 mt-0.5">Tenant Name</p>
+                    </div>
+                    <span id="detail-price" class="text-xl font-extrabold text-slate-800 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-100">Rp 0</span>
+                </div>
+
+                <div class="space-y-1">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Description</h3>
+                    <p id="detail-desc" class="text-xs text-slate-500 leading-relaxed">Delicious campus food description...</p>
+                </div>
+
+                <!-- Dynamic Customize Section -->
+                <div class="space-y-2">
+                    <h3 id="custom-title" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Customize Preference</h3>
+                    <div id="custom-options" class="flex space-x-2">
+                        <!-- Filled dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Extras Options -->
+                <div class="space-y-2">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Extra Add-ons</h3>
+                    <div id="extra-options" class="space-y-2">
+                        <!-- Filled dynamically by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Sticky Order Action -->
+            <div class="absolute bottom-[72px] left-0 right-0 bg-white border-t border-slate-100 p-4 px-6 flex justify-between items-center z-20 shadow-[0_-5px_15px_rgba(0,0,0,0.05)]">
+                <div class="flex items-center space-x-3.5 bg-slate-100 p-1.5 rounded-xl">
+                    <button onclick="changeQty(-1)" class="w-8 h-8 bg-white text-slate-700 font-bold rounded-lg flex items-center justify-center shadow-xs active:scale-90 cursor-pointer">-</button>
+                    <span id="item-qty" class="text-sm font-bold text-slate-800 w-4 text-center">1</span>
+                    <button onclick="changeQty(1)" class="w-8 h-8 bg-white text-slate-700 font-bold rounded-lg flex items-center justify-center shadow-xs active:scale-90 cursor-pointer">+</button>
+                </div>
+                <button onclick="bukaPayment()" class="flex-1 ml-4 bg-[#FFD6E0] hover:bg-[#fcaec0] text-slate-700 font-bold py-3.5 rounded-xl text-sm transition-all text-center flex items-center justify-center space-x-2 cursor-pointer">
+                    <i class="fa-solid fa-cart-shopping text-xs"></i>
+                    <span>Order Now</span>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ================= SLIDE 5: REVIEWS ================= -->
+        <div id="slide-5" class="flex flex-col justify-between h-full w-full absolute inset-0 bg-white transition-all duration-300 z-0 opacity-0 pointer-events-none">
+            <!-- Header -->
+            <div class="bg-amber-400 text-slate-800 pt-14 pb-5 px-6 rounded-b-[35px] shadow-xs relative">
+                <button onclick="pindahSlide(4)" class="absolute left-6 top-14 text-slate-800 hover:text-slate-900 bg-white/50 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-arrow-left text-sm"></i>
+                </button>
+                <div class="text-center">
+                    <p class="text-xs opacity-80 font-bold tracking-widest uppercase">Student Feedback</p>
+                    <h1 id="review-menu-title" class="text-xl font-black tracking-tight mt-0.5">Reviews</h1>
+                </div>
+            </div>
+
+            <!-- Peer Feedback list -->
+            <div class="flex-1 overflow-y-auto px-6 py-4 space-y-4 no-scrollbar mb-20 pb-12">
+                <div class="bg-amber-50/50 border border-amber-200/60 p-4 rounded-2xl flex items-center justify-between">
+                    <div>
+                        <p class="text-3xl font-black text-slate-800">4.8<span class="text-sm font-semibold text-slate-400">/5.0</span></p>
+                        <p class="text-[11px] text-slate-500 font-medium mt-0.5">Based on 142 ratings</p>
+                    </div>
+                    <div class="flex space-x-1 text-amber-500 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider ml-1">Latest Comments</h3>
+                
+                <!-- Review 1 -->
+                <div class="bg-slate-50 border border-slate-100 p-3.5 rounded-2xl space-y-2">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-7 h-7 bg-[#C6DEF1] rounded-full flex items-center justify-center text-xs font-bold text-slate-700">R</div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Ryan (Engineering)</h4>
+                                <p class="text-[9px] text-slate-400">1 hour ago</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] text-amber-600 font-bold bg-white px-2 py-0.5 rounded-md border border-slate-100">⭐ 5.0</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">The portion is perfect for tight college budgets. Flavors are incredibly deep. Never disappointed!</p>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-slate-50 border border-slate-100 p-3.5 rounded-2xl space-y-2">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-7 h-7 bg-[#FFD6E0] rounded-full flex items-center justify-center text-xs font-bold text-slate-700">S</div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Sarah (Business)</h4>
+                                <p class="text-[9px] text-slate-400">Yesterday</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] text-amber-600 font-bold bg-white px-2 py-0.5 rounded-md border border-slate-100">⭐ 4.0</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Taste is amazing! Usually, canteens are crowded during lunch hour, thank goodness we can pre-order through this app now.</p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= SLIDE 6: PAYMENT CHECKOUT ================= -->
+        <div id="slide-6" class="flex flex-col justify-between h-full w-full absolute inset-0 bg-white transition-all duration-300 z-0 opacity-0 pointer-events-none">
+            <!-- Header -->
+            <div class="bg-[#C6DEF1] text-slate-700 pt-14 pb-5 px-6 rounded-b-[35px] shadow-xs relative">
+                <button onclick="pindahSlide(4)" class="absolute left-6 top-14 text-slate-700 hover:text-slate-900 bg-white/50 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-arrow-left text-sm"></i>
+                </button>
+                <div class="text-center">
+                    <p class="text-xs opacity-80 font-bold tracking-widest uppercase">Finalize Your Order</p>
+                    <h1 class="text-xl font-black tracking-tight mt-0.5">Checkout 💳</h1>
+                </div>
+            </div>
+
+            <!-- Transaction Info -->
+            <div class="flex-1 overflow-y-auto px-6 py-4 space-y-4 no-scrollbar mb-20 pb-16">
+                <div class="border-b border-dashed border-slate-200 pb-4">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Order Summary</h3>
+                    <div class="flex justify-between items-center text-xs text-slate-700 font-semibold">
+                        <span id="pay-item-name">Cuisine Item (x1)</span>
+                        <span id="pay-item-price">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- Payment Methods selection -->
+                <div class="space-y-2.5">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Payment Method</h3>
+                    
+                    <!-- Option 1: Smart Student Wallet -->
+                    <label class="flex justify-between items-center bg-slate-50 p-3.5 rounded-2xl border-2 border-[#C6DEF1] cursor-pointer" id="wallet-checkout-label">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 bg-emerald-500 rounded-xl flex items-center justify-center text-white"><i class="fa-solid fa-wallet"></i></div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Smart Student Wallet</h4>
+                                <p class="text-[10px] text-emerald-600 font-semibold" id="checkout-wallet-balance">Balance: Rp 48,500</p>
+                            </div>
+                        </div>
+                        <input type="radio" name="pay-method" id="pay-wallet-radio" checked class="w-4 h-4 accent-[#db8396]">
+                    </label>
+
+                    <!-- Option 2: Other platforms -->
+                    <label class="flex justify-between items-center bg-slate-50 p-3.5 rounded-2xl border border-slate-100 cursor-pointer">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 bg-blue-500 rounded-xl flex items-center justify-center text-white"><i class="fa-solid fa-qrcode"></i></div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">GoPay / OVO / Cards</h4>
+                                <p class="text-[10px] text-slate-400">Redirect to digital wallet provider</p>
+                            </div>
+                        </div>
+                        <input type="radio" name="pay-method" id="pay-other-radio" class="w-4 h-4 accent-[#db8396]">
+                    </label>
+                </div>
+
+                <!-- Pure Total (Zero Fees) -->
+                <div class="bg-slate-900 text-white p-4 rounded-2xl flex justify-between items-center mt-4">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Total Amount Due</p>
+                        <p id="pay-total" class="text-lg font-black text-amber-400">Rp 0</p>
+                    </div>
+                    <i class="fa-solid fa-shield-halved text-2xl text-emerald-400"></i>
+                </div>
+            </div>
+
+            <!-- Sticky Confirm Button -->
+            <div class="absolute bottom-[72px] left-0 right-0 p-4 px-6 bg-white border-t border-slate-100 z-20">
+                <button onclick="bukaKonfirmasi()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 rounded-xl text-base transition-all text-center shadow-md active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-lock mr-2 text-sm"></i> Pay & Place Order
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ================= SLIDE 7: CONFIRMATION TICKET ================= -->
+        <div id="slide-7" class="flex flex-col justify-between h-full w-full absolute inset-0 bg-white transition-all duration-300 z-0 opacity-0 pointer-events-none">
+            
+            <!-- Top Content -->
+            <div class="flex-1 overflow-y-auto px-6 pt-16 pb-4 space-y-6 text-center no-scrollbar pb-36">
+                
+                <!-- Bounce Check Icon -->
+                <div class="flex justify-center">
+                    <div class="w-20 h-20 bg-emerald-100 text-emerald-500 rounded-full flex items-center justify-center text-4xl shadow-inner border-4 border-white animate-pulse">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-black text-slate-800 tracking-tight">Order Confirmed!</h2>
+                    <p class="text-xs text-slate-400 mt-1">Your transaction was processed successfully</p>
+                </div>
+
+                <!-- Digital Canteen Queue Ticket -->
+                <div class="bg-slate-50 border-2 border-slate-100 rounded-3xl p-5 shadow-xs space-y-4 relative overflow-hidden">
+                    <div class="w-4 h-4 bg-white rounded-full absolute top-[43%] -left-2 border-r border-slate-200"></div>
+                    <div class="w-4 h-4 bg-white rounded-full absolute top-[43%] -right-2 border-l border-slate-200"></div>
+                    
+                    <div>
+                        <p class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Queue Ticket</p>
+                        <p class="text-5xl font-black text-slate-800 tracking-tight mt-1" id="conf-queue-number">#042</p>
+                    </div>
+
+                    <div class="border-t border-dashed border-slate-200 pt-3 flex justify-around text-center">
+                        <div>
+                            <p class="text-[9px] text-slate-400 font-bold uppercase">Estimated Wait</p>
+                            <p class="text-sm font-bold text-[#db8396]" id="queue-time-est">~ 12 Mins</p>
+                        </div>
+                        <div class="w-[1px] bg-slate-200"></div>
+                        <div>
+                            <p class="text-[9px] text-slate-400 font-bold uppercase">Kitchen Status</p>
+                            <span id="kitchen-prep-badge" class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/50 block mt-0.5">Preparing 🍳</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Receipt details -->
+                <div class="bg-slate-50 rounded-2xl p-4 text-left space-y-2 text-xs">
+                    <p class="text-[10px] uppercase tracking-wider font-black text-slate-400 mb-1">Receipt Summary</p>
+                    <div class="flex justify-between text-slate-700">
+                        <span id="conf-item-name">Crispy Spicy Chicken (x1)</span>
+                        <span id="conf-item-price" class="font-bold">Rp 15,000</span>
+                    </div>
+                    <div class="flex justify-between text-[11px] text-slate-400 border-t border-slate-200/60 pt-2">
+                        <span>Transaction ID</span>
+                        <span class="font-mono">DB-74829374</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back to Canteen Hub -->
+            <div class="absolute bottom-[72px] left-0 right-0 p-4 px-6 bg-white border-t border-slate-100 z-20 flex space-x-3">
+                <button onclick="pindahSlide(3)" class="flex-1 bg-[#C6DEF1] hover:bg-[#b5d2eb] text-slate-700 font-bold py-4 rounded-xl text-xs shadow-xs transition-all active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-shop mr-1"></i> Shop More
+                </button>
+                <button onclick="syncAndPlanTrip()" class="flex-1 bg-slate-800 hover:bg-slate-900 text-white font-bold py-4 rounded-xl text-xs shadow-xs transition-all active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-route mr-1"></i> Plan Pickup Trip
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ================= STREAMING_CHUNK: Designing Slide 8 Campus Trip Planner ================= -->
+        <!-- ================= SLIDE 8: CAMPUS TRIP PLANNER & MAP ================= -->
+        <div id="slide-8" class="flex flex-col justify-between h-full w-full absolute inset-0 bg-[#eef2f6] transition-all duration-300 z-0 opacity-0 pointer-events-none">
+            
+            <!-- Map Header & Dynamic Dropdowns Panel (Overlay on top) -->
+            <div class="absolute top-0 left-0 right-0 z-20 bg-slate-900/90 backdrop-blur-xs text-white pt-14 pb-4 px-4 shadow-md rounded-b-3xl">
+                <div class="flex justify-between items-center mb-3">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-route text-sky-400"></i>
+                        <h1 class="text-sm font-black tracking-tight">Campus Pick-up Planner</h1>
+                    </div>
+                    <span id="live-time-indicator" class="text-[9px] bg-sky-500/30 text-sky-300 border border-sky-400/30 px-2 py-0.5 rounded-full font-mono">LIVE GPS</span>
+                </div>
+
+                <!-- Selectors Grid -->
+                <div class="grid grid-cols-2 gap-2 text-slate-800">
+                    <div>
+                        <label class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Departure</label>
+                        <select id="start-location" onchange="updateTripPlan()" class="w-full bg-white rounded-lg p-1.5 text-[10px] font-bold outline-none border border-slate-300">
+                            <option value="eng">Engineering Tower</option>
+                            <option value="lib" selected>Central Library</option>
+                            <option value="bus">Business School</option>
+                            <option value="sci">Science Quad</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Canteen Stall</label>
+                        <select id="end-stall" onchange="updateTripPlan()" class="w-full bg-white rounded-lg p-1.5 text-[10px] font-bold outline-none border border-slate-300">
+                            <option value="stall14" selected>Stall 14 - Happy Chicken</option>
+                            <option value="stall10">Stall 10 - Brewed Cafe</option>
+                            <option value="stall7">Stall 7 - Wajan Lekker</option>
+                            <option value="stall5">Stall 5 - Bubble Land</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Highly Detailed Vector Map Area with Interactive SVGs -->
+            <div class="flex-1 relative bg-[#cbd5e1] overflow-hidden pt-40 pb-4">
+                
+                <!-- Map Background Details (Buildings / Roads) -->
+                <div class="absolute inset-0 opacity-40">
+                    <div class="absolute top-36 left-4 w-28 h-20 bg-slate-300 border-2 border-slate-400 rounded-lg flex items-center justify-center"><span class="text-[9px] text-slate-500 uppercase tracking-wider font-extrabold">Eng Faculty</span></div>
+                    <div class="absolute top-36 right-4 w-28 h-20 bg-slate-300 border-2 border-slate-400 rounded-lg flex items-center justify-center"><span class="text-[9px] text-slate-500 uppercase tracking-wider font-extrabold">Library Hub</span></div>
+                    <div class="absolute bottom-40 left-4 w-28 h-20 bg-slate-300 border-2 border-slate-400 rounded-lg flex items-center justify-center"><span class="text-[9px] text-slate-500 uppercase tracking-wider font-extrabold">Business Sq</span></div>
+                    <div class="absolute bottom-40 right-4 w-28 h-20 bg-slate-300 border-2 border-slate-400 rounded-lg flex items-center justify-center"><span class="text-[9px] text-slate-500 uppercase tracking-wider font-extrabold">Science Lab</span></div>
+                    
+                    <!-- Walking pathways intersecting -->
+                    <div class="absolute top-[260px] left-0 right-0 h-8 bg-slate-200"></div>
+                    <div class="absolute left-1/2 -ml-4 top-0 bottom-0 w-8 bg-slate-200"></div>
+                </div>
+
+                <!-- Interactive SVG Paths for Active Routing -->
+                <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Dynamic Walking Route Path -->
+                    <path id="dynamic-route-line" d="M 290 180 L 195 180 L 195 240" 
+                          fill="none" 
+                          stroke="#3b82f6" 
+                          stroke-width="4" 
+                          stroke-linecap="round" 
+                          stroke-linejoin="round"
+                          class="route-path-flow" />
+                </svg>
+
+                <!-- Interactive Pulsing Location Nodes (Dynamic Markers) -->
+                <!-- Engineering Marker -->
+                <div id="node-eng" class="absolute top-44 left-14 z-20 flex flex-col items-center">
+                    <div class="w-3 h-3 bg-red-500 rounded-full border-2 border-white shadow-md animate-ping"></div>
+                    <div class="w-2 h-2 bg-red-600 rounded-full border border-white absolute"></div>
+                </div>
+                <!-- Library Marker -->
+                <div id="node-lib" class="absolute top-44 right-14 z-20 flex flex-col items-center">
+                    <div class="w-3.5 h-3.5 bg-sky-500 rounded-full border-2 border-white shadow-md animate-ping"></div>
+                    <div class="w-2.5 h-2.5 bg-sky-600 rounded-full border border-white absolute"></div>
+                </div>
+                <!-- Business Marker -->
+                <div id="node-bus" class="absolute bottom-48 left-14 z-20 flex flex-col items-center">
+                    <div class="w-3 h-3 bg-indigo-500 rounded-full border-2 border-white shadow-md"></div>
+                </div>
+                <!-- Science Marker -->
+                <div id="node-sci" class="absolute bottom-48 right-14 z-20 flex flex-col items-center">
+                    <div class="w-3 h-3 bg-emerald-500 rounded-full border-2 border-white shadow-md"></div>
+                </div>
+
+                <!-- Interactive Walking Avatar Marker -->
+                <div id="walking-avatar" class="absolute z-30 transition-all duration-1000 ease-in-out" style="left: 200px; top: 180px;">
+                    <div class="bg-blue-600 text-white rounded-full p-1.5 shadow-lg border-2 border-white relative flex items-center justify-center">
+                        <i class="fa-solid fa-person-walking text-xs animate-bounce"></i>
+                        <!-- Pulse ripple -->
+                        <span class="absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75 animate-ping -z-10"></span>
+                    </div>
+                </div>
+
+                <!-- Interactive Canteen Target Stall Marker -->
+                <div id="target-stall-marker" class="absolute z-20 transition-all duration-300" style="left: 175px; top: 235px;">
+                    <div class="bg-rose-500 text-white text-[9px] font-bold px-2 py-0.5 rounded shadow-lg border border-white absolute -top-6 -left-8 whitespace-nowrap">
+                        🎯 Stall Pickup
+                    </div>
+                    <div class="w-4 h-4 bg-rose-600 rounded-full border-2 border-white shadow-lg flex items-center justify-center">
+                        <div class="w-1.5 h-1.5 bg-white rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Bottom Custom Drawer Panel with Smart Synchronizer -->
+                <div class="absolute bottom-[72px] left-4 right-4 bg-white rounded-3xl shadow-xl p-4 border border-slate-100 z-30 space-y-3.5">
+                    
+                    <!-- Synchronizer Summary Widget -->
+                    <div class="bg-slate-50 rounded-2xl p-3 border border-slate-100 grid grid-cols-3 gap-1.5 text-center">
+                        <div>
+                            <p class="text-[8px] font-bold text-slate-400 uppercase">Walking Time</p>
+                            <p id="route-walking-eta" class="text-xs font-black text-slate-700">3 mins</p>
+                        </div>
+                        <div class="border-x border-slate-200">
+                            <p class="text-[8px] font-bold text-slate-400 uppercase">Food Prep</p>
+                            <p id="route-food-prep" class="text-xs font-black text-amber-600">12 mins</p>
+                        </div>
+                        <div>
+                            <p class="text-[8px] font-bold text-sky-600 uppercase font-black">Departure</p>
+                            <p id="recommended-departure" class="text-xs font-black text-sky-600">Leave in 9 mins</p>
+                        </div>
+                    </div>
+
+                    <!-- Step-by-Step Directions Panel (Micro Guide) -->
+                    <div class="flex items-center space-x-2.5 p-2 bg-sky-50 rounded-xl border border-sky-100 text-xs">
+                        <i class="fa-solid fa-diamond-turn-right text-sky-500 text-sm"></i>
+                        <p id="step-by-step-guide" class="text-[10px] text-slate-600 leading-tight">Exit Library Hub, walk past Central Fountain to Stall 14.</p>
+                    </div>
+
+                    <!-- Interactive Action Button -->
+                    <div class="flex space-x-2.5">
+                        <button onclick="startWalkingSimulation()" class="flex-1 bg-sky-500 hover:bg-sky-600 text-white font-extrabold py-3 rounded-xl shadow-md transition-all text-[11px] text-center flex items-center justify-center space-x-1.5 cursor-pointer">
+                            <i class="fa-solid fa-person-walking"></i>
+                            <span>Start Walking Now</span>
+                        </button>
+                        <button onclick="pindahSlide(3)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold px-4 py-3 rounded-xl transition-all text-[11px] flex items-center justify-center cursor-pointer">
+                            Order Food
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= SLIDE 9: SMART WALLET & TOP-UP ================= -->
+        <div id="slide-9" class="flex flex-col justify-between h-full w-full absolute inset-0 bg-[#f8fafc] transition-all duration-300 z-0 opacity-0 pointer-events-none">
+            <!-- Header -->
+            <div class="bg-[#db8396] text-white pt-14 pb-6 px-6 rounded-b-[35px] shadow-sm">
+                <div class="flex justify-between items-center mb-1">
+                    <p class="text-xs uppercase opacity-80 tracking-widest font-bold">Smart Student Wallet</p>
+                    <i class="fa-solid fa-wallet text-lg"></i>
+                </div>
+                <h1 class="text-3xl font-black tracking-tight" id="wallet-balance-val">Rp 48,500</h1>
+                <p class="text-[10px] text-white/90 font-medium mt-1">Linked to Amanda Jones • Informatics Eng.</p>
+            </div>
+
+            <!-- Wallet Core Utility Area -->
+            <div class="flex-1 overflow-y-auto px-6 py-4 space-y-4 no-scrollbar pb-36">
+                <!-- Instant Quick Topup Buttons -->
+                <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Quick Top-Up Amount</h3>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="addTopUpValue(10000)" class="bg-slate-50 hover:bg-[#FFD6E0]/20 hover:border-[#FFD6E0] border border-slate-200 rounded-xl py-2 text-xs font-extrabold text-slate-700 transition-all cursor-pointer">+10k</button>
+                        <button onclick="addTopUpValue(25000)" class="bg-slate-50 hover:bg-[#FFD6E0]/20 hover:border-[#FFD6E0] border border-slate-200 rounded-xl py-2 text-xs font-extrabold text-slate-700 transition-all cursor-pointer">+25k</button>
+                        <button onclick="addTopUpValue(50000)" class="bg-slate-50 hover:bg-[#FFD6E0]/20 hover:border-[#FFD6E0] border border-slate-200 rounded-xl py-2 text-xs font-extrabold text-slate-700 transition-all cursor-pointer">+50k</button>
+                    </div>
+                </div>
+
+                <!-- Transaction History -->
+                <div class="space-y-2">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider ml-1">Recent Transactions</h3>
+                    
+                    <div id="transaction-history-list" class="space-y-2">
+                        <!-- Item 1 -->
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-100 flex justify-between items-center shadow-xs">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-arrow-down"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-800">Top-Up via Bank Transfer</h4>
+                                    <p class="text-[9px] text-slate-400">Today, 09:12 AM</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-black text-emerald-600">+ Rp 25,000</span>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="bg-white p-3.5 rounded-2xl border border-slate-100 flex justify-between items-center shadow-xs">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-arrow-up"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-800">Crispy Spicy Chicken</h4>
+                                    <p class="text-[9px] text-slate-400">Yesterday, 12:45 PM</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-black text-slate-700">- Rp 15,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instant Transfer Action Button -->
+            <div class="absolute bottom-[72px] left-0 right-0 p-4 px-6 bg-white border-t border-slate-100 z-20">
+                <button onclick="pindahSlide(3)" class="w-full bg-[#db8396] hover:bg-[#ca7184] text-white font-bold py-4 rounded-xl text-sm transition-all text-center shadow-md active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-cart-shopping mr-2 text-xs"></i> Order Food with Wallet
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ================= SLIDE 10: CANTEEN LIVE CROWD RADAR ================= -->
+        <div id="slide-10" class="flex flex-col justify-between h-full w-full absolute inset-0 bg-[#fafafa] transition-all duration-300 z-0 opacity-0 pointer-events-none">
+            <!-- Header -->
+            <div class="bg-red-500 text-white pt-14 pb-5 px-6 rounded-b-[35px] shadow-xs relative">
+                <button onclick="pindahSlide(3)" class="absolute left-6 top-14 text-white hover:text-red-100 bg-white/20 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-arrow-left text-sm"></i>
+                </button>
+                <div class="text-center">
+                    <p class="text-xs opacity-85 font-bold tracking-widest uppercase">Crowd Prevention Radar</p>
+                    <h1 class="text-xl font-black tracking-tight mt-0.5">Canteen Crowd Density 📊</h1>
+                </div>
+            </div>
+
+            <!-- Radar Sensor Lists -->
+            <div class="flex-1 overflow-y-auto px-6 py-4 space-y-4.5 no-scrollbar pb-36">
+                <p class="text-xs text-slate-500 text-center px-4">Our live sensor data monitors wifi connections to gauge peak campus rush times.</p>
+                
+                <!-- Occupancy Banner Tracker -->
+                <div class="bg-red-50 border border-red-200/80 rounded-2xl p-4 flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-red-500 text-white rounded-full flex items-center justify-center text-xl animate-pulse">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-black text-red-800">Peak Hour Warning (85% Busy)</h4>
+                        <p class="text-[10px] text-red-600 mt-0.5">Order wait time may take up to 15-18 mins. Pre-order now to bypass the physical queue!</p>
+                    </div>
+                </div>
+
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider ml-1">Traffic by Canteen Stall</h3>
+
+                <!-- Stall item 1 -->
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-100 flex justify-between items-center shadow-xs">
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-800">Stall 14 - Happy Chicken</h4>
+                        <p class="text-[10px] text-amber-500 font-semibold mt-0.5"><i class="fa-solid fa-clock"></i> ~12 Mins Wait</p>
+                    </div>
+                    <span class="text-[10px] font-black text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">Moderate</span>
+                </div>
+
+                <!-- Stall item 2 -->
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-100 flex justify-between items-center shadow-xs">
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-800">Stall 10 - Brewed Awakening</h4>
+                        <p class="text-[10px] text-emerald-500 font-semibold mt-0.5"><i class="fa-solid fa-clock"></i> ~4 Mins Wait</p>
+                    </div>
+                    <span class="text-[10px] font-black text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">Very Quiet</span>
+                </div>
+            </div>
+
+            <!-- Bottom Sticky Back Button -->
+            <div class="absolute bottom-[72px] left-0 right-0 p-4 px-6 bg-white border-t border-slate-100 z-20">
+                <button onclick="pindahSlide(3)" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-4 rounded-xl text-sm transition-all text-center shadow-md active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-chevron-left mr-2 text-xs"></i> Return to Canteen
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ================= SLIDE 11: USER PROFILE & LOYALTY REWARDS ================= -->
+        <div id="slide-11" class="flex flex-col justify-between h-full w-full absolute inset-0 bg-[#fafafa] transition-all duration-300 z-0 opacity-0 pointer-events-none">
+            <!-- Profile Info Banner -->
+            <div class="bg-slate-900 text-white pt-16 pb-8 px-6 rounded-b-[40px] text-center relative overflow-hidden">
+                <div class="absolute -top-10 -left-10 w-32 h-32 bg-sky-500/20 rounded-full blur-xl"></div>
+                <div class="w-20 h-20 bg-slate-700 border-4 border-slate-800 rounded-full flex items-center justify-center mx-auto shadow-md relative">
+                    <i class="fa-solid fa-user-tie text-3xl text-white"></i>
+                    <span class="absolute bottom-0 right-0 w-5 h-5 bg-emerald-500 border-2 border-slate-900 rounded-full flex items-center justify-center text-[8px] font-bold">✓</span>
+                </div>
+                <h2 class="text-lg font-black tracking-tight mt-3">Amanda Jones</h2>
+                <p class="text-xs text-slate-400 font-medium">Informatics Engineering • NIM 10123049</p>
+            </div>
+
+            <!-- Loyalty Status Grid -->
+            <div class="flex-1 overflow-y-auto px-6 py-4 space-y-4 no-scrollbar pb-36">
+                <!-- Loyalty Points Indicator -->
+                <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-white p-4 rounded-3xl flex justify-between items-center shadow-md">
+                    <div>
+                        <p class="text-[9px] uppercase tracking-wider text-white/80 font-bold">Line Skipper Points</p>
+                        <p class="text-2xl font-black">1,450 XP</p>
+                        <p class="text-[10px] text-white/90 mt-0.5">You skipped 2.4 hours of physical queuing!</p>
+                    </div>
+                    <i class="fa-solid fa-medal text-3xl text-amber-200"></i>
+                </div>
+
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider ml-1">Redeemable Rewards</h3>
+
+                <!-- Reward Coupon -->
+                <div class="bg-white p-3.5 border-2 border-dashed border-slate-200 rounded-2xl flex justify-between items-center">
+                    <div>
+                        <span class="text-[9px] font-black text-[#db8396] bg-rose-50 px-2 py-0.5 rounded">Special Promo</span>
+                        <h4 class="text-xs font-bold text-slate-800 mt-1">Free Extra Egg Add-on</h4>
+                        <p class="text-[9px] text-slate-400 mt-0.5">Requires 250 Skipper XP</p>
+                    </div>
+                    <button onclick="handleRedeemCoupon()" class="bg-[#db8396] text-white font-bold text-[10px] py-1.5 px-3 rounded-lg cursor-pointer">Redeem</button>
+                </div>
+            </div>
+
+            <!-- Sticky Logout -->
+            <div class="absolute bottom-[72px] left-0 right-0 p-4 px-6 bg-white border-t border-slate-100 z-20">
+                <button onclick="pindahSlide(1)" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-4 rounded-xl text-sm transition-all text-center shadow-sm active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-right-from-bracket mr-2 text-xs"></i> Log Out
+                </button>
+            </div>
+        </div>
+
+
+        <!-- ================= FIXED BOTTOM NAVIGATION ================= -->
+        <div class="absolute bottom-0 left-0 right-0 bg-white/95 border-t border-slate-100 py-4 px-6 flex justify-between items-center rounded-t-3xl shadow-[0_-5px_20px_rgba(0,0,0,0.03)] z-30">
+            <button onclick="pindahSlide(1)" id="nav-btn-1" class="flex flex-col items-center space-y-1 text-[#db8396] cursor-pointer">
+                <i class="fa-solid fa-house-chimney text-xl"></i>
+                <span class="text-[10px] font-bold">Home</span>
+            </button>
+            <button onclick="pindahSlide(3)" id="nav-btn-3" class="flex flex-col items-center space-y-1 text-slate-400 cursor-pointer">
+                <i class="fa-solid fa-shop text-xl"></i>
+                <span class="text-[10px] font-bold">Canteen</span>
+            </button>
+            <button onclick="pindahSlide(8)" id="nav-btn-8" class="flex flex-col items-center space-y-1 text-slate-400 cursor-pointer">
+                <i class="fa-solid fa-route text-xl"></i>
+                <span class="text-[10px] font-bold">Trip Plan</span>
+            </button>
+            <button onclick="pindahSlide(9)" id="nav-btn-9" class="flex flex-col items-center space-y-1 text-slate-400 cursor-pointer">
+                <i class="fa-solid fa-wallet text-xl"></i>
+                <span class="text-[10px] font-bold">Wallet</span>
+            </button>
+            <button onclick="pindahSlide(11)" id="nav-btn-11" class="flex flex-col items-center space-y-1 text-slate-400 cursor-pointer">
+                <i class="fa-solid fa-user text-xl"></i>
+                <span class="text-[10px] font-bold">Profile</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- ================= STREAMING_CHUNK: Setting up Javascript databases and structures ================= -->
+    <script>
+        const menuDatabase = {
+            geprek: {
+                title: "Crispy Spicy Chicken",
+                tenant: "Happy Chicken Kitchen",
+                rating: "⭐ 4.8 (142 Reviews)",
+                price: 15000,
+                desc: "Crispy fried chicken breast crushed with fresh garlic and chili paste. Served hot with fresh rice and cucumber slices.",
+                isDrink: false,
+                extras: ["Extra Sunny Side Egg (+Rp 4,000)", "Extra Steamed Rice (+Rp 3,000)"],
+                extraPrices: [4000, 3000],
+                img: "https://images.immediate.co.uk/production/volatile/sites/30/2020/08/korean-fried-chicken-9721759.jpg?quality=90&resize=500,400"
+            },
+            kopi: {
+                title: "Iced Palm Sugar Latte",
+                tenant: "Brewed Awakening Co.",
+                rating: "⭐ 4.9 (98 Reviews)",
+                price: 12000,
+                desc: "Premium double espresso shot pulled from organic locally harvested beans, blended with fresh creamy milk and pure liquid brown sugar.",
+                isDrink: true,
+                extras: ["Extra Espresso Shot (+Rp 5,000)", "Extra Organic Grass Jelly (+Rp 2,000)"],
+                extraPrices: [5000, 2000],
+                img: "https://images.immediate.co.uk/production/volatile/sites/30/2020/08/iced-latte-c1b7428?quality=90&resize=500,400"
+            },
+            ramen: {
+                title: "Spicy Beef Ramen",
+                tenant: "Tokyo Express",
+                rating: "⭐ 4.9 (156 Reviews)",
+                price: 22000,
+                desc: "Rich, creamy chicken broth served with tender sliced beef, soft-boiled ajitama egg, seaweed, nori, and chewy fresh ramen noodles.",
+                isDrink: false,
+                extras: ["Extra Beef Slice (+Rp 6,000)", "Ajitama Soft Egg (+Rp 3,000)"],
+                extraPrices: [6000, 3000],
+                img: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&q=80&w=500"
+            },
+            matcha: {
+                title: "Signature Matcha Latte",
+                tenant: "Brewed Awakening Co.",
+                rating: "⭐ 4.8 (104 Reviews)",
+                price: 14000,
+                desc: "Authentic premium Japanese Uji matcha whisked with velvety steamed fresh milk. Perfectly balanced creaminess and earthy notes.",
+                isDrink: true,
+                extras: ["Add Espresso Shot (+Rp 5,000)", "Whipped Cream (+Rp 3,000)"],
+                extraPrices: [5000, 3000],
+                img: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=500"
+            },
+            nasigoreng: {
+                title: "Crazy Fried Rice",
+                tenant: "Stall 7 - Wajan Lekker",
+                rating: "⭐ 4.7 (89 Reviews)",
+                price: 16000,
+                desc: "Indonesian-style spicy fried rice packed with meatball slices, sausages, scrambled egg, and traditional crackers on the side.",
+                isDrink: false,
+                extras: ["Extra Sunny Side Egg (+Rp 4,000)", "Double Sausage (+Rp 3,500)"],
+                extraPrices: [4000, 3500],
+                img: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&q=80&w=500"
+            },
+            boba: {
+                title: "Mango Boba Smoothie",
+                tenant: "Stall 5 - Bubble Land",
+                rating: "⭐ 4.7 (72 Reviews)",
+                price: 15000,
+                desc: "Fresh tropical sweet mango purée blended with crushed ice and creamy yogurt, topped with chewy brown sugar tapioca pearls.",
+                isDrink: true,
+                extras: ["Extra Brown Sugar Boba (+Rp 3,000)", "Cheese Foam Cream (+Rp 4,000)"],
+                extraPrices: [3000, 4000],
+                img: "https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&q=80&w=500"
+            },
+            roti: {
+                title: "Honey Butter Toast",
+                tenant: "Cozy Snack Corner",
+                rating: "⭐ 4.6 (74 Reviews)",
+                price: 10000,
+                desc: "Thick premium sliced bread pan-toasted in gold butter till golden crispy exterior, covered with tropical wild forest honey and cheese curls.",
+                isDrink: false,
+                extras: ["Extra Shredded Cheddar (+Rp 3,000)", "Extra Scoop of Vanilla Ice Cream (+Rp 5,000)"],
+                extraPrices: [3000, 5000],
+                img: "https://images.immediate.co.uk/production/volatile/sites/30/2020/08/french-toast-73238da?quality=90&resize=500,400"
+            },
+            dimsum: {
+                title: "Steamed Chicken Dim Sum",
+                tenant: "Fresh Dim Sum Bistro",
+                rating: "⭐ 4.7 (110 Reviews)",
+                price: 14000,
+                desc: "Four pieces of tender ground chicken and scallions wrapped in thin dumpling sheets. Steamed on-demand and served with sweet savory dim sum sauce.",
+                isDrink: false,
+                extras: ["Extra Mentai Drizzle (+Rp 4,000)", "Add 1 Dim Sum Piece (+Rp 3,500)"],
+                extraPrices: [4000, 3500],
+                img: "https://images.immediate.co.uk/production/volatile/sites/30/2020/08/ggyoza-c2c62c9?quality=90&resize=500,400"
+            }
+        };
+
+        // Coordinate nodes to generate SVG walking paths dynamically
+        // Bounds relative inside the 370px width container.
+        const pathCoords = {
+            // Starting Nodes (Departures)
+            start: {
+                eng: { x: 70, y: 190 },
+                lib: { x: 290, y: 190 },
+                bus: { x: 70, y: 320 },
+                sci: { x: 290, y: 320 }
+            },
+            // Destination Nodes (Canteen Stalls)
+            end: {
+                stall14: { x: 190, y: 245 },
+                stall10: { x: 215, y: 245 },
+                stall7: { x: 190, y: 260 },
+                stall5: { x: 215, y: 260 }
+            }
+        };
+
+        // Core Global Search History State
+        let searchHistory = ["Chicken", "Ramen", "Matcha", "Latte"];
+        let currentActiveMenuKey = "geprek";
+        let walletBalance = 48500;
+
+        window.onload = function() {
+            renderSearchHistory();
+            updateTripPlan(); // Init default routing path
+        };
+
+        // Show Beautiful Customized In-App Notification
+        function triggerNotification(msg, type = "success") {
+            const container = document.getElementById('inapp-toast');
+            const messageEl = document.getElementById('toast-message');
+            const iconWrapper = document.getElementById('toast-icon-wrapper');
+            const icon = document.getElementById('toast-icon');
+
+            messageEl.innerText = msg;
+            
+            if (type === "success") {
+                iconWrapper.className = "w-5 h-5 rounded-full flex items-center justify-center bg-emerald-500 text-white text-[10px]";
+                icon.className = "fa-solid fa-check";
+            } else {
+                iconWrapper.className = "w-5 h-5 rounded-full flex items-center justify-center bg-red-500 text-white text-[10px]";
+                icon.className = "fa-solid fa-circle-exclamation";
+            }
+
+            container.classList.remove('opacity-0', '-translate-y-28', 'pointer-events-none');
+            container.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                container.classList.remove('opacity-100', 'translate-y-0');
+                container.classList.add('opacity-0', '-translate-y-28', 'pointer-events-none');
+            }, 3500);
+        }
+
+        // Render Search History UI Pills
+        function renderSearchHistory() {
+            const container = document.getElementById('search-history-container');
+            container.innerHTML = "";
+            if (searchHistory.length === 0) {
+                container.innerHTML = `<span class="text-[10px] text-slate-400 italic font-medium py-1">No recent searches</span>`;
+                return;
+            }
+            searchHistory.forEach(term => {
+                container.innerHTML += `
+                    <button onclick="applyHistorySearch('${term}')" class="bg-slate-200/60 hover:bg-slate-200 text-slate-700 text-[10px] font-bold px-3 py-1 rounded-full shrink-0 transition-all cursor-pointer">
+                        ${term}
+                    </button>
+                `;
+            });
+        }
+
+        function applyHistorySearch(term) {
+            document.getElementById('search-input').value = term;
+            filterMenuItems();
+            addSearchToHistory(term);
+        }
+
+        function handleSearchKeyPress(event) {
+            if (event.key === 'Enter') {
+                triggerSearchAction();
+            }
+        }
+
+        function triggerSearchAction() {
+            const val = document.getElementById('search-input').value.trim();
+            if (val !== "") {
+                addSearchToHistory(val);
+                filterMenuItems();
+            }
+        }
+
+        function addSearchToHistory(term) {
+            searchHistory = searchHistory.filter(item => item.toLowerCase() !== term.toLowerCase());
+            searchHistory.unshift(term);
+            if (searchHistory.length > 4) {
+                searchHistory.pop();
+            }
+            renderSearchHistory();
+        }
+
+        function clearSearchHistory() {
+            searchHistory = [];
+            renderSearchHistory();
+        }
+
+        function filterMenuItems() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const cards = document.querySelectorAll('.menu-card');
+            cards.forEach(card => {
+                const title = card.getAttribute('data-title').toLowerCase();
+                if (title.includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function filterCategory(category) {
+            const catAll = document.getElementById('cat-all');
+            const catMeals = document.getElementById('cat-meals');
+            const catDrinks = document.getElementById('cat-drinks');
+
+            [catAll, catMeals, catDrinks].forEach(btn => {
+                btn.classList.remove('bg-[#C6DEF1]');
+                btn.classList.add('bg-slate-100');
+            });
+
+            if (category === 'All') catAll.classList.add('bg-[#C6DEF1]');
+            if (category === 'Meals') catMeals.classList.add('bg-[#C6DEF1]');
+            if (category === 'Drinks') catDrinks.classList.add('bg-[#C6DEF1]');
+
+            const cards = document.querySelectorAll('.menu-card');
+            cards.forEach(card => {
+                const itemCategory = card.getAttribute('data-category');
+                if (category === 'All' || itemCategory === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function bukaDetail(menuKey) {
+            currentActiveMenuKey = menuKey;
+            const data = menuDatabase[menuKey];
+            
+            document.getElementById('item-qty').innerText = "1";
+
+            document.getElementById('detail-img').src = data.img;
+            document.getElementById('detail-title').innerText = data.title;
+            document.getElementById('detail-tenant').innerText = data.tenant;
+            document.getElementById('detail-rating').innerText = data.rating;
+            document.getElementById('detail-price').innerText = "Rp " + data.price.toLocaleString('id-ID');
+            document.getElementById('detail-desc').innerText = data.desc;
+            document.getElementById('review-menu-title').innerText = "Review: " + data.title;
+
+            const customTitle = document.getElementById('custom-title');
+            const customOptions = document.getElementById('custom-options');
+            customOptions.innerHTML = "";
+
+            if (data.isDrink) {
+                customTitle.innerText = "Select Sweetness Level";
+                customOptions.innerHTML = `
+                    <button onclick="selectLevel(this)" class="lvl-btn flex-1 py-2 bg-[#FFD6E0]/20 border-2 border-[#FFD6E0] rounded-xl text-xs font-bold text-slate-700 transition-all cursor-pointer">Normal Sugar</button>
+                    <button onclick="selectLevel(this)" class="lvl-btn flex-1 py-2 bg-slate-50 border-2 border-slate-100 rounded-xl text-xs font-bold text-slate-700 transition-all cursor-pointer">Less Sugar 🍯</button>
+                `;
+            } else {
+                customTitle.innerText = "Select Spiciness Level";
+                customOptions.innerHTML = `
+                    <button onclick="selectLevel(this)" class="lvl-btn flex-1 py-2 bg-[#FFD6E0]/20 border-2 border-[#FFD6E0] rounded-xl text-xs font-bold text-slate-700 transition-all cursor-pointer">Level 0 (Mild)</button>
+                    <button onclick="selectLevel(this)" class="lvl-btn flex-1 py-2 bg-slate-50 border-2 border-slate-100 rounded-xl text-xs font-bold text-slate-700 transition-all cursor-pointer">Level 2 🌶️</button>
+                `;
+            }
+
+            const extraOptions = document.getElementById('extra-options');
+            extraOptions.innerHTML = "";
+            data.extras.forEach((extraText, index) => {
+                extraOptions.innerHTML += `
+                    <label class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-100 cursor-pointer">
+                        <span class="text-xs font-semibold text-slate-700">${extraText}</span>
+                        <input type="checkbox" value="${data.extraPrices[index]}" class="extra-cb w-4 h-4 accent-[#db8396]" onchange="hitungUlangHarga()">
+                    </label>
+                `;
+            });
+
+            pindahSlide(4);
+        }
+
+        function hitungUlangHarga() {
+            const data = menuDatabase[currentActiveMenuKey];
+            const qty = parseInt(document.getElementById('item-qty').innerText);
+            let basePrice = data.price;
+            
+            const checkboxes = document.querySelectorAll('.extra-cb');
+            checkboxes.forEach(cb => {
+                if(cb.checked) {
+                    basePrice += parseInt(cb.value);
+                }
+            });
+
+            const total = basePrice * qty;
+            document.getElementById('detail-price').innerText = "Rp " + total.toLocaleString('id-ID');
+            return total;
+        }
+
+        function bukaPayment() {
+            const data = menuDatabase[currentActiveMenuKey];
+            const qty = document.getElementById('item-qty').innerText;
+            
+            let detailPriceRaw = document.getElementById('detail-price').innerText;
+            let finalMenuTotal = parseInt(detailPriceRaw.replace(/[^0-9]/g, ''));
+
+            document.getElementById('pay-item-name').innerText = `${data.title} (x${qty})`;
+            document.getElementById('pay-item-price').innerText = "Rp " + finalMenuTotal.toLocaleString('id-ID');
+            
+            let totalAkhirBayar = finalMenuTotal; 
+            document.getElementById('pay-total').innerText = "Rp " + totalAkhirBayar.toLocaleString('id-ID');
+
+            // Dynamic checkout wallet labels updates
+            document.getElementById('checkout-wallet-balance').innerText = `Balance: Rp ${walletBalance.toLocaleString('id-ID')}`;
+
+            pindahSlide(6);
+        }
+
+        function bukaKonfirmasi() {
+            const data = menuDatabase[currentActiveMenuKey];
+            const qty = document.getElementById('item-qty').innerText;
+            let detailPriceRaw = document.getElementById('detail-price').innerText;
+            let totalToPay = parseInt(detailPriceRaw.replace(/[^0-9]/g, ''));
+
+            const payWithWallet = document.getElementById('pay-wallet-radio').checked;
+
+            if (payWithWallet) {
+                // Verify Wallet Balance
+                if (walletBalance < totalToPay) {
+                    triggerNotification("Insufficient wallet balance! Please top up your Smart Student Wallet.", "error");
+                    setTimeout(() => pindahSlide(9), 1500); 
+                    return;
+                }
+
+                // Process Wallet Deduction
+                walletBalance -= totalToPay;
+                document.getElementById('wallet-balance-val').innerText = "Rp " + walletBalance.toLocaleString('id-ID');
+                
+                // Add dynamically to transaction history portal
+                const historyList = document.getElementById('transaction-history-list');
+                const today = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                historyList.insertAdjacentHTML('afterbegin', `
+                    <div class="bg-white p-3.5 rounded-2xl border border-slate-100 flex justify-between items-center shadow-xs animate-pulse">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-arrow-up"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">${data.title}</h4>
+                                <p class="text-[9px] text-slate-400">Today, ${today}</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-black text-slate-700">- Rp ${totalToPay.toLocaleString('id-ID')}</span>
+                    </div>
+                `);
+
+                triggerNotification("Successfully paid with Smart Student Wallet!", "success");
+            } else {
+                triggerNotification("Redirecting to online checkout platform...", "success");
+            }
+
+            document.getElementById('conf-item-name').innerText = `${data.title} (x${qty})`;
+            document.getElementById('conf-item-price').innerText = detailPriceRaw;
+
+            // Generate customized ticket details
+            const randomQueue = "#" + Math.floor(100 + Math.random() * 900);
+            document.getElementById('conf-queue-number').innerText = randomQueue;
+            
+            // Random dynamic prep wait times (e.g., 10, 12, 15)
+            const randomPrepMinutes = [10, 12, 15, 8][Math.floor(Math.random() * 4)];
+            document.getElementById('queue-time-est').innerText = `~ ${randomPrepMinutes} Mins`;
+
+            // Auto select matching stall based on purchased food item
+            let matchedStall = "stall14";
+            if (data.tenant.toLowerCase().includes("brewed")) matchedStall = "stall10";
+            if (data.tenant.toLowerCase().includes("express")) matchedStall = "stall10";
+            if (data.tenant.toLowerCase().includes("wajan")) matchedStall = "stall7";
+            if (data.tenant.toLowerCase().includes("bubble")) matchedStall = "stall5";
+            
+            document.getElementById('end-stall').value = matchedStall;
+
+            setTimeout(() => {
+                pindahSlide(7);
+            }, 800);
+        }
+
+        // ================= STREAMING_CHUNK: Dynamic Route & Trip Sync Logic =================
+        // Synchronizes walking coordinates and draws pathways on the fly
+        function updateTripPlan() {
+            const startLoc = document.getElementById('start-location').value;
+            const endStall = document.getElementById('end-stall').value;
+            
+            const startNode = pathCoords.start[startLoc];
+            const endNode = pathCoords.end[endStall];
+
+            if (!startNode || !endNode) return;
+
+            // Generate clean routing path (from start faculty to intersection, then to canteen target)
+            const midX = startNode.x;
+            const midY = endNode.y;
+            const routeDAttr = `M ${startNode.x} ${startNode.y} L ${midX} ${midY} L ${endNode.x} ${endNode.y}`;
+            
+            document.getElementById('dynamic-route-line').setAttribute('d', routeDAttr);
+
+            // Move the avatar starter positions
+            const walkingAvatar = document.getElementById('walking-avatar');
+            walkingAvatar.style.left = `${startNode.x - 14}px`;
+            walkingAvatar.style.top = `${startNode.y - 14}px`;
+
+            // Set dynamic markers offsets
+            const targetStallMarker = document.getElementById('target-stall-marker');
+            targetStallMarker.style.left = `${endNode.x - 8}px`;
+            targetStallMarker.style.top = `${endNode.y - 8}px`;
+
+            // Hide/Show dynamic ping animation nodes
+            document.querySelectorAll('[id^="node-"]').forEach(node => {
+                node.classList.add('opacity-30');
+            });
+            const activeNode = document.getElementById(`node-${startLoc}`);
+            if (activeNode) activeNode.classList.remove('opacity-30');
+
+            // Synchronize walking ETA and optimal leave countdowns
+            calculateTravelMetrics(startLoc, endStall);
+        }
+
+        // Calculate travel metrics & sync wait-free notifications
+        function calculateTravelMetrics(start, end) {
+            // Rough distance based calculations
+            const times = {
+                eng: { walking: 5, step: "Exit Engineering Tower. Take the North Corridor walk straight to Stall." },
+                lib: { walking: 3, step: "Leave Central Library lobby. Walk past central fountain straight to Canteen." },
+                bus: { walking: 4, step: "Exit Business School. Walk through central park block past the gym to Canteen." },
+                sci: { walking: 6, step: "Exit Science Quad building. Cross the pathway and walk straight to target stall." }
+            };
+
+            const selectedPath = times[start];
+            const foodPrepMinutes = 12; // Static base cooking time for demo
+            const recommendedDepartureMins = foodPrepMinutes - selectedPath.walking;
+
+            document.getElementById('route-walking-eta').innerText = `${selectedPath.walking} mins`;
+            document.getElementById('route-food-prep').innerText = `${foodPrepMinutes} mins`;
+            
+            const recommendedDepartureText = document.getElementById('recommended-departure');
+            if (recommendedDepartureMins > 0) {
+                recommendedDepartureText.innerText = `Leave in ${recommendedDepartureMins} mins`;
+                recommendedDepartureText.className = "text-xs font-black text-sky-600";
+            } else {
+                recommendedDepartureText.innerText = `Leave immediately!`;
+                recommendedDepartureText.className = "text-xs font-black text-red-600 animate-pulse";
+            }
+
+            document.getElementById('step-by-step-guide').innerText = selectedPath.step;
+        }
+
+        // Interactive walking simulator along dynamic paths
+        function startWalkingSimulation() {
+            const startLoc = document.getElementById('start-location').value;
+            const endStall = document.getElementById('end-stall').value;
+            
+            const startNode = pathCoords.start[startLoc];
+            const endNode = pathCoords.end[endStall];
+
+            const avatar = document.getElementById('walking-avatar');
+            triggerNotification("Simulation started: Walking to pick up your wait-free order!");
+
+            // Phase 1: Walk to corner
+            avatar.style.left = `${startNode.x - 14}px`;
+            avatar.style.top = `${endNode.y - 14}px`;
+
+            // Phase 2: Walk to target stall (Simulated timing delays)
+            setTimeout(() => {
+                avatar.style.left = `${endNode.x - 14}px`;
+                avatar.style.top = `${endNode.y - 14}px`;
+            }, 1200);
+
+            setTimeout(() => {
+                triggerNotification("Arrived! Your fresh, wait-free food is ready for pickup.", "success");
+                
+                // Dynamic update confirmation ticket if on slide 7
+                const badge = document.getElementById('kitchen-prep-badge');
+                if (badge) {
+                    badge.innerText = "Picked Up ✓";
+                    badge.className = "text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 block mt-0.5";
+                }
+            }, 2600);
+        }
+
+        function syncAndPlanTrip() {
+            pindahSlide(8);
+            updateTripPlan();
+        }
+
+        // Wallet, registration, and miscellaneous handlers
+        function addTopUpValue(amt) {
+            walletBalance += amt;
+            document.getElementById('wallet-balance-val').innerText = "Rp " + walletBalance.toLocaleString('id-ID');
+            triggerNotification(`Added Rp ${amt.toLocaleString('id-ID')} to your wallet balance.`);
+        }
+
+        function handleRegister() {
+            const nameInput = document.getElementById('reg-name').value.trim();
+            if (nameInput === "") {
+                triggerNotification("Please enter your full name first.", "error");
+                return;
+            }
+            triggerNotification(`Welcome, ${nameInput}! Explore your campus dining.`);
+            setTimeout(() => pindahSlide(3), 1200);
+        }
+
+        function handleRedeemCoupon() {
+            triggerNotification("Reward coupon successfully added to your account vouchers!");
+        }
+
+        function pindahSlide(slideNumber) {
+            const slides = {
+                1: document.getElementById('slide-1'),
+                2: document.getElementById('slide-2'),
+                3: document.getElementById('slide-3'),
+                4: document.getElementById('slide-4'),
+                5: document.getElementById('slide-5'),
+                6: document.getElementById('slide-6'),
+                7: document.getElementById('slide-7'),
+                8: document.getElementById('slide-8'),
+                9: document.getElementById('slide-9'),
+                10: document.getElementById('slide-10'),
+                11: document.getElementById('slide-11')
+            };
+
+            const navButtons = {
+                1: document.getElementById('nav-btn-1'),
+                2: document.getElementById('nav-btn-2'),
+                3: document.getElementById('nav-btn-3'),
+                8: document.getElementById('nav-btn-8'),
+                9: document.getElementById('nav-btn-9'),
+                11: document.getElementById('nav-btn-11')
+            };
+
+            Object.keys(slides).forEach(key => {
+                if (parseInt(key) === slideNumber) {
+                    slides[key].classList.remove('opacity-0', 'pointer-events-none');
+                    slides[key].classList.add('z-10');
+                } else {
+                    slides[key].classList.add('opacity-0', 'pointer-events-none');
+                    slides[key].classList.remove('z-10');
+                }
+            });
+
+            let activeNav = slideNumber;
+            if (slideNumber === 4 || slideNumber === 5 || slideNumber === 6 || slideNumber === 7 || slideNumber === 10) {
+                activeNav = 3;
+            }
+            if (slideNumber === 2) {
+                activeNav = 11;
+            }
+            
+            Object.keys(navButtons).forEach(key => {
+                if (navButtons[key]) {
+                    if (parseInt(key) === activeNav) {
+                        navButtons[key].classList.remove('text-slate-400');
+                        navButtons[key].classList.add('text-[#db8396]');
+                    } else {
+                        navButtons[key].classList.remove('text-[#db8396]');
+                        navButtons[key].classList.add('text-slate-400');
+                    }
+                }
+            });
+        }
+
+        function changeQty(amount) {
+            const qtyElement = document.getElementById('item-qty');
+            let currentQty = parseInt(qtyElement.innerText);
+            currentQty += amount;
+            if (currentQty < 1) currentQty = 1;
+            qtyElement.innerText = currentQty;
+            hitungUlangHarga();
+        }
+
+        function selectLevel(buttonElement) {
+            document.querySelectorAll('.lvl-btn').forEach(btn => {
+                btn.classList.remove('border-[#FFD6E0]', 'bg-[#FFD6E0]/20', 'border-2');
+                btn.classList.add('border-slate-100', 'bg-slate-50');
+            });
+            buttonElement.classList.remove('border-slate-100', 'bg-slate-50');
+            buttonElement.classList.add('border-[#FFD6E0]', 'bg-[#FFD6E0]/20', 'border-2');
+        }
+    </script>
+</body>
+</html>
